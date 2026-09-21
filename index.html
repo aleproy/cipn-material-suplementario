@@ -663,15 +663,20 @@
     <div class="diagram-wrap">
 <pre class="mermaid" id="prisma-diagram">
 flowchart TD
-    A["Registros identificados mediante búsqueda en bases de datos&lt;br/&gt;PubMed + Cochrane, Bloques A/B/C (708+589+2)&lt;br/&gt;&lt;b&gt;n = 1.299&lt;/b&gt;"] --> C
-    B["Registros identificados mediante otras fuentes&lt;br/&gt;Rastreo de citas de 5 artículos de referencia&lt;br/&gt;&lt;b&gt;n = 49&lt;/b&gt;"] --> C
-    C["Registros combinados antes de deduplicar&lt;br/&gt;&lt;b&gt;n = 1.299 + 49 = 1.348&lt;/b&gt;"] --> D
-    D["Duplicados eliminados&lt;br/&gt;85 internos por bloque + 64 entre bloques/fuentes&lt;br/&gt;&lt;b&gt;n = 149&lt;/b&gt;"] --> E
-    E["Registros cribados por título/resumen&lt;br/&gt;&lt;b&gt;n = 1.199&lt;/b&gt;"] --> F
-    E --> G["Registros excluidos&lt;br/&gt;&lt;b&gt;n = 1.142&lt;/b&gt;"]
-    F["Artículos a texto completo evaluados para elegibilidad&lt;br/&gt;&lt;b&gt;n = 57&lt;/b&gt;"] --> H
-    F --> I["Artículos a texto completo excluidos, con razones&lt;br/&gt;&lt;b&gt;n = 47&lt;/b&gt;"]
-    H["Estudios incluidos en la scoping review&lt;br/&gt;&lt;b&gt;n = 10&lt;/b&gt;"]
+    A["Registros identificados en bases de datos&lt;br/&gt;PubMed + Cochrane (Bloques A/B/C: 708+589+2)&lt;br/&gt;&lt;b&gt;n = 1.299&lt;/b&gt;"]
+    B["Registros identificados por rastreo de citas&lt;br/&gt;(hacia adelante/atrás de 5 artículos de referencia)&lt;br/&gt;&lt;b&gt;n = 49&lt;/b&gt;"]
+    
+    A & B --> C["Registros eliminados antes del cribado&lt;br/&gt;Duplicados, &lt;b&gt;n = 149&lt;/b&gt;"]
+    A & B --> E["Registros cribados por título/resumen&lt;br/&gt;&lt;b&gt;n = 1.199&lt;/b&gt;"]
+    
+    E --> G["Registros excluidos por título/resumen&lt;br/&gt;&lt;b&gt;n = 1.142&lt;/b&gt;"]
+    E --> F["Informes buscados para recuperación&lt;br/&gt;&lt;b&gt;n = 57&lt;/b&gt;"]
+    
+    F --> J["Informes no recuperados&lt;br/&gt;&lt;b&gt;n = 0&lt;/b&gt;"]
+    F --> K["Informes evaluados para elegibilidad&lt;br/&gt;(texto completo)&lt;br/&gt;&lt;b&gt;n = 57&lt;/b&gt;"]
+    
+    K --> I["Informes excluidos, con motivo&lt;br/&gt;&lt;b&gt;n = 47&lt;/b&gt;"]
+    K --> H["Estudios incluidos en la scoping review&lt;br/&gt;&lt;b&gt;n = 10&lt;/b&gt;"]
 </pre>
     </div>
     <p class="section-outro">Este diagrama resume el proceso de cribado completo: desde los registros identificados en las búsquedas hasta los 10 estudios finalmente incluidos en la revisión, con el número de registros excluidos en cada etapa y el motivo.</p>
